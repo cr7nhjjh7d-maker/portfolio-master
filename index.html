@@ -676,11 +676,15 @@ select.in { padding-right: 26px; background-image: linear-gradient(45deg, transp
   .sumcard, .reccard { background: #FFF !important; }
   .in, .ta { border: 1px solid #CCC !important; background: #FFF !important; }
 }
+
+/* ---------- 익명 의견 폼 (2026-12-18) ---------- */
+.feedback { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 18px 2px 0; text-align: center; }
+.feedback .btn-feedback { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; padding: 0 16px;
+  border-radius: 12px; border: 1px solid var(--line, #DDD); background: var(--panel, #FFF); color: var(--ink, #111);
+  font: inherit; font-size: 13.5px; font-weight: 800; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.feedback .btn-feedback:active { transform: scale(.98); }
+.feedback-note { margin: 0; font-size: 11.5px; color: var(--ink3, #8A8F9E); line-height: 1.55; }
 </style>
-
-
-
-
 <!--PU-HEAD-->
 <style id="pu-css">
 /* ============================================================
@@ -1398,6 +1402,10 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
       <button type="button" class="btn ghost wide no-print" id="invCopyReport"><span aria-hidden="true">📋</span><span data-i18n="invCopyReport">요약 복사</span></button>
     </section>
   </main>
+  <div class="feedback" id="feedbackBox">
+    <a class="btn-feedback" id="btnFeedback" href="https://docs.google.com/forms/d/e/1FAIpQLSfK2_JoMsxYsXct2AOpp7_RxRO6Bg51L13RmOoCzaeybLVePw/viewform" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" data-i18n-aria="feedbackAria"><span aria-hidden="true">💬</span><span data-i18n="feedbackBtn">의견 보내기</span></a>
+    <p class="feedback-note" data-i18n="feedbackNote">익명 Google 폼 · 로그인·이메일 수집 없음</p>
+  </div>
 
   <footer class="foot" id="foot"><span data-i18n="footNote">로그인·서버 없음 · 모든 내용은 이 기기에만 저장 · 개인정보 0</span></footer>
 </div>
@@ -1430,6 +1438,7 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
 
   var STR = {
     ko: {
+      feedbackBtn: '의견 보내기', feedbackNote: '익명 Google 폼 · 로그인·이메일 수집 없음', feedbackAria: '익명 Google 폼으로 의견 보내기(새 탭에서 열립니다)',
       appName: '포트폴리오 마스터',
       tagline: '회사별 서류 변환 · 자산 배분 계산',
       hubTitle: '무엇을 만들까요?',
@@ -1554,6 +1563,7 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
     },
 
     en: {
+      feedbackBtn: 'Send feedback', feedbackNote: 'Anonymous Google Form · no login or email collected', feedbackAria: 'Send feedback through an anonymous Google Form (opens in a new tab)',
       appName: 'Portfolio Master',
       tagline: 'Résumé per company · asset rebalancing',
       hubTitle: 'What are we making?',
@@ -1678,6 +1688,7 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
     },
 
     ja: {
+      feedbackBtn: 'ご意見を送る', feedbackNote: '匿名の Google フォーム · ログイン・メール収集なし', feedbackAria: '匿名の Google フォームでご意見を送る（新しいタブで開きます）',
       appName: 'ポートフォリオマスター',
       tagline: '企業別の書類変換・資産配分の計算',
       hubTitle: 'どちらを作りますか？',
@@ -1802,6 +1813,7 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
     },
 
     zh: {
+      feedbackBtn: '发送意见', feedbackNote: '匿名 Google 表单 · 不收集登录信息或邮箱', feedbackAria: '通过匿名 Google 表单发送意见（在新标签页打开）',
       appName: '组合大师',
       tagline: '按公司定制材料 · 资产再平衡计算',
       hubTitle: '要制作哪一种？',
@@ -4947,10 +4959,6 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
 })();
 
 </script>
-
-
-
-
 <!--PU-BODY-->
 <script id="pu-js">
 window.PU_CFG={"app": "pm", "hide": [], "consentGate": true, "note": {"ko": "커리어: 블라인드 탐지는 보조용이며, 최종 공고의 금칙어 확인은 지원자 본인 책임입니다. 투자: 투자 권유·종목 추천이 아니며 세금·수수료·환율은 반영되지 않았습니다.", "en": "Career: blind-detection is a helper only — checking the final posting's prohibited terms is the applicant's own responsibility. Investment: this is not investment advice or a stock recommendation; taxes, fees and exchange rates are not included.", "ja": "キャリア：ブラインド検出は補助的なもので、最終公募の禁止語の確認は応募者ご本人の責任です。投資：投資勧誘・銘柄推奨ではなく、税金・手数料・為替は反映されていません。", "zh": "求职：盲检仅为辅助，最终公告中的禁用词确认由申请人本人负责。投资：不构成投资建议或个股推荐，未计入税费、手续费及汇率。"}};
