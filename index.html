@@ -677,6 +677,11 @@ select.in { padding-right: 26px; background-image: linear-gradient(45deg, transp
   .in, .ta { border: 1px solid #CCC !important; background: #FFF !important; }
 }
 
+/* ---------- 결과 화면 하단 응원 1줄 (2026-12-19) ---------- */
+.cheer { margin: 14px 2px 2px; padding: 12px 14px; border-radius: var(--radius); border: 1px solid var(--line);
+  background: var(--thread-soft); color: var(--ink); font-size: 13.5px; line-height: 1.6; font-weight: 600;
+  text-align: center; word-break: keep-all; overflow-wrap: anywhere; }
+
 /* ---------- 익명 의견 폼 (2026-12-18) ---------- */
 .feedback { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 18px 2px 0; text-align: center; }
 .feedback .btn-feedback { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; padding: 0 16px;
@@ -705,6 +710,19 @@ html[data-pu-theme="light"]{
   --pu-barline:rgba(15,23,35,.10);
   --pu-chip:#FBFCFE;
   --pu-shadow:0 -18px 48px -18px rgba(15,23,35,.28);
+}
+html[data-pu-theme="sepia"]{
+  --pu-surface:#FBF3DF;
+  --pu-surface2:#EFE2C4;
+  --pu-ink:#33261A;
+  --pu-ink2:#5B4932;
+  --pu-muted:#7C6A50;
+  --pu-line:rgba(60,40,15,.16);
+  --pu-line2:rgba(60,40,15,.28);
+  --pu-bar:rgba(251,243,223,.94);
+  --pu-barline:rgba(60,40,15,.12);
+  --pu-chip:#F6ECD2;
+  --pu-shadow:0 -18px 48px -18px rgba(60,40,15,.28);
 }
 html[data-pu-theme="dark"], html[data-pu]:not([data-pu-theme]){
   --pu-surface:#171C26;
@@ -1313,6 +1331,7 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
           <div class="paperbody" id="outBody"></div>
           <p class="paperfoot" data-i18n="outNote">자동 변환은 순서와 강조점을 바꾸는 도구입니다.</p>
         </div>
+        <p class="cheer no-print" data-i18n="cheerOut"></p>
         <div class="airow no-print" id="aiSlot"><button type="button" class="btn aibtn" id="aiCopyCareer" data-prompt="career"><span aria-hidden="true">🤖</span><span data-i18n="outAskAI">AI에게 더 다듬기 맡기기</span></button></div>
       </div>
     </section>
@@ -1399,6 +1418,7 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
 
       <div class="airow no-print" id="aiSlotInv"><button type="button" class="btn aibtn" id="aiCopyInvest" data-prompt="invest"><span aria-hidden="true">🤖</span><span data-i18n="outAskAI">AI에게 더 다듬기 맡기기</span></button></div>
       <p class="note" data-i18n="invNote">가격은 직접 갱신해야 합니다.</p>
+      <p class="cheer no-print" data-i18n="cheerInv"></p>
       <button type="button" class="btn ghost wide no-print" id="invCopyReport"><span aria-hidden="true">📋</span><span data-i18n="invCopyReport">요약 복사</span></button>
     </section>
   </main>
@@ -1559,7 +1579,9 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
       reset: '전체 초기화', resetTitle: '전체 초기화', resetWarn: '커리어·자산·즐겨찾기·화면 설정이 모두 지워집니다. 지운 내용은 되돌릴 수 없습니다.',
       resetYes: '모두 지우기', resetDone: '모두 지웠어요',
       favAdd: '즐겨찾기', favOn: '즐겨찾기에 추가했어요', favOff: '즐겨찾기에서 뺐어요',
-      footNote: '로그인·서버 없음 · 모든 내용은 이 기기에만 저장 · 개인정보 0'
+      footNote: '로그인·서버 없음 · 모든 내용은 이 기기에만 저장 · 개인정보 0',
+      cheerOut: '지원하는 회사마다 강조할 점이 다를 뿐, 쌓아 오신 경력은 그대로 통합니다. 자신 있게 보여 주세요.',
+      cheerInv: '배분을 한 번 정리해 두면 흔들릴 때도 기준이 생깁니다. 너무 자주 바꾸지 않아도 괜찮아요.'
     },
 
     en: {
@@ -1684,7 +1706,9 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
       reset: 'Reset everything', resetTitle: 'Reset everything', resetWarn: 'Career, assets, favourites and display settings are all cleared. This cannot be undone.',
       resetYes: 'Clear all', resetDone: 'Everything cleared',
       favAdd: 'Favourite', favOn: 'Added to favourites', favOff: 'Removed from favourites',
-      footNote: 'No login, no server · everything stays on this device · no personal data leaves it'
+      footNote: 'No login, no server · everything stays on this device · no personal data leaves it',
+      cheerOut: 'Each company just wants a different emphasis — your experience still speaks for itself. Show it with confidence.',
+      cheerInv: 'Writing down your allocation gives you a rule to lean on when markets shake. You do not need to change it often.'
     },
 
     ja: {
@@ -1809,7 +1833,9 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
       reset: 'すべて初期化', resetTitle: 'すべて初期化', resetWarn: 'キャリア・資産・お気に入り・画面設定がすべて消えます。元に戻せません。',
       resetYes: 'すべて消す', resetDone: 'すべて消しました',
       favAdd: 'お気に入り', favOn: 'お気に入りに追加しました', favOff: 'お気に入りから外しました',
-      footNote: 'ログイン・サーバーなし・内容はこの端末だけに保存・個人情報0件'
+      footNote: 'ログイン・サーバーなし・内容はこの端末だけに保存・個人情報0件',
+      cheerOut: '会社ごとにアピールする点が違うだけで、これまでの経験はそのまま伝わります。自信を持って見せてください。',
+      cheerInv: '配分を一度決めておけば、揺れたときの基準になります。そう頻繁に変えなくて大丈夫です。'
     },
 
     zh: {
@@ -1934,7 +1960,9 @@ html[data-pu] #puAsOf .pu-asof-ic{ font-size:12px; line-height:1; }
       reset: '全部清除', resetTitle: '全部清除', resetWarn: '职业、资产、收藏与显示设置都会清除，且无法恢复。',
       resetYes: '全部删除', resetDone: '已全部清除',
       favAdd: '收藏', favOn: '已加入收藏', favOff: '已取消收藏',
-      footNote: '无需登录、不连服务器 · 内容只保存在本机 · 个人信息 0 项'
+      footNote: '无需登录、不连服务器 · 内容只保存在本机 · 个人信息 0 项',
+      cheerOut: '各家公司只是侧重点不同，您积累的经验本身不会变。自信地展示出来吧。',
+      cheerInv: '把配置理清一次，波动时就有了参照。不需要频繁改动。'
     }
   };
 
@@ -4981,22 +5009,22 @@ window.PU_CFG={"app": "pm", "hide": [], "consentGate": true, "note": {"ko": "커
   /* ---------- 문구 ---------- */
   var TX = {
     ko: { bar: '화면 설정', barShort: '설정', title: '화면 설정', close: '닫기', top: '맨 위로', list: '목록', copied: '복사했어요', copyHint: '이 기기에서는 자동 복사가 막혀 있어요. 아래 글자를 길게 눌러 복사해 주세요.', copySel: '전체 선택', copyTitle: '복사할 내용',
-      theme: '테마', light: '라이트', dark: '다크',
+      theme: '테마', light: '라이트', dark: '다크', sep: '세피아',
       font: '글자 크기', fsm: '작게', fmd: '보통', flg: '크게',
       dens: '화면 여백', dt: '촘촘', dn: '보통', dl: '여유',
       lang: '언어', note: '설정은 이 기기에 저장되어 다음에도 그대로 적용됩니다.' },
     en: { bar: 'Display', barShort: 'Display', title: 'Display settings', close: 'Close', top: 'Back to top', list: 'List', copied: 'Copied', copyHint: 'Automatic copy is blocked on this device. Press and hold the text below to copy it.', copySel: 'Select all', copyTitle: 'Text to copy',
-      theme: 'Theme', light: 'Light', dark: 'Dark',
+      theme: 'Theme', light: 'Light', dark: 'Dark', sep: 'Sepia',
       font: 'Text size', fsm: 'Small', fmd: 'Default', flg: 'Large',
       dens: 'Spacing', dt: 'Tight', dn: 'Default', dl: 'Roomy',
       lang: 'Language', note: 'Saved on this device and applied next time too.' },
     ja: { bar: '画面設定', barShort: '設定', title: '画面設定', close: '閉じる', top: 'ページ上部へ', list: '一覧', copied: 'コピーしました', copyHint: 'この端末では自動コピーが使えません。下の文字を長押ししてコピーしてください。', copySel: 'すべて選択', copyTitle: 'コピーする内容',
-      theme: 'テーマ', light: 'ライト', dark: 'ダーク',
+      theme: 'テーマ', light: 'ライト', dark: 'ダーク', sep: 'セピア',
       font: '文字サイズ', fsm: '小', fmd: '標準', flg: '大',
       dens: '余白', dt: '詰める', dn: '標準', dl: 'ゆったり',
       lang: '言語', note: '設定はこの端末に保存され、次回も適用されます。' },
     zh: { bar: '屏幕设置', barShort: '设置', title: '屏幕设置', close: '关闭', top: '回到顶部', list: '列表', copied: '已复制', copyHint: '此设备无法自动复制，请长按下方文字复制。', copySel: '全选', copyTitle: '要复制的内容',
-      theme: '主题', light: '浅色', dark: '深色',
+      theme: '主题', light: '浅色', dark: '深色', sep: '复古米色',
       font: '字号', fsm: '小', fmd: '标准', flg: '大',
       dens: '行距', dt: '紧凑', dn: '标准', dl: '宽松',
       lang: '语言', note: '设置保存在本机，下次打开同样适用。' }
@@ -5292,7 +5320,9 @@ window.PU_CFG={"app": "pm", "hide": [], "consentGate": true, "note": {"ko": "커
     hd.appendChild(ttl); hd.appendChild(x);
     var body = el('div', 'pu-body'); body.id = 'puBody';
 
-    body.appendChild(group('theme', [['light', 'light'], ['dark', 'dark']], 'theme', false));
+    var themeItems = [['light', 'light'], ['dark', 'dark']];
+    if (CFG.sepia) themeItems.push(['sepia', 'sep']);
+    body.appendChild(group('theme', themeItems, 'theme', false));
     body.appendChild(group('font', [['sm', 'fsm'], ['md', 'fmd'], ['lg', 'flg']], 'font', true));
     body.appendChild(group('dens', [['tight', 'dt'], ['normal', 'dn'], ['loose', 'dl']], 'dens', false));
     if (LANGS.length > 1) {
@@ -5388,7 +5418,8 @@ window.PU_CFG={"app": "pm", "hide": [], "consentGate": true, "note": {"ko": "커
   }
 
   function syncThemeAttr() {
-    var t = themeNow() === 'dark' ? 'dark' : 'light';
+    var raw = themeNow();
+    var t = raw === 'dark' ? 'dark' : (raw === 'sepia' && CFG.sepia ? 'sepia' : 'light');
     D.documentElement.setAttribute('data-pu-theme', t);
     return t;
   }
@@ -5411,7 +5442,7 @@ window.PU_CFG={"app": "pm", "hide": [], "consentGate": true, "note": {"ko": "커
     var hDens = D.getElementById('puH_dens'); if (hDens) hDens.textContent = t('dens');
     var hLang = D.getElementById('puLangH'); if (hLang) hLang.textContent = t('lang');
     var note = D.getElementById('puNote'); if (note) note.textContent = t('note');
-    var k = { theme: ['light', 'dark'], font: ['fsm', 'fmd', 'flg'], dens: ['dt', 'dn', 'dl'] };
+    var k = { theme: CFG.sepia ? ['light', 'dark', 'sep'] : ['light', 'dark'], font: ['fsm', 'fmd', 'flg'], dens: ['dt', 'dn', 'dl'] };
     for (var g in k) {
       var seg = D.getElementById('puSeg_' + g);
       if (!seg) continue;
